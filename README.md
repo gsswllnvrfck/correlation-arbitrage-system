@@ -19,8 +19,6 @@ Futures: 101.80  (converges toward spot)
                  Exit with profit
 ```
 
-The edge is speed and precision — detecting the divergence before the market self-corrects.
-
 ---
 
 ## Architecture
@@ -106,21 +104,6 @@ Monitor loop every 5 seconds:
 
 ---
 
-## Performance
-
-Live trading results. All figures are based on real executed trades.
-
-| Period | Trades | Win Rate | Weekly Return |
-|--------|--------|----------|---------------|
-| Week 1 (live) | 22 | 62% | — *(system calibration)* |
-| Week 2 (live) | 16+ | 67% | in progress |
-
-**Projected monthly return: 10% — 20%** on deployed margin capital, based on observed win rate (60–70%), average TP/SL ratio, and trade frequency (~10–15 trades/week).
-
-> Figures represent performance on margin capital at 10x leverage. Past results do not guarantee future performance. Actual returns depend on market conditions and capital size.
-
----
-
 ## Tech Stack
 
 | Layer | Technology |
@@ -131,13 +114,6 @@ Live trading results. All figures are based on real executed trades.
 | Exchange connectivity | REST API + WebSocket |
 | HTTP client | aiohttp |
 | Notifications | Telegram Bot API |
-| Data format | JSON over pub/sub |
-
----
-
-## Project Status
-
-**Active** — running live with real capital. Ongoing optimisation of scoring thresholds and entry filters based on accumulated trade data.
 
 ---
 
