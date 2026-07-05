@@ -2,7 +2,7 @@
 
 ## Core Concept
 
-The strategy exploits temporary price divergence between spot and perpetual futures markets — a phenomenon known as **basis dislocation**. When the spot price moves sharply due to large market orders, news flow, or liquidity imbalances, the futures price often lags behind due to slower market participant reaction and different liquidity pools.
+The strategy exploits temporary price divergence between spot and perpetual futures markets — a phenomenon known as **basis dislocation**. When the spot price moves sharply due to large market orders, news flow, or liquidity imbalances, the futures price often lags behind due to slower participant reaction and different liquidity pools.
 
 This lag is temporary and self-correcting. Arbitrageurs and market makers continuously close the gap through basis trading. The system's edge lies in detecting the divergence within seconds of the spot impulse — before the futures price has fully caught up.
 
