@@ -62,7 +62,7 @@ Signal received
   → monitor loop every 5 seconds
 ```
 
-## Data Flow Diagram
+## Data Flow
 
 ```
 Exchange WebSocket
@@ -97,12 +97,14 @@ Exchange WebSocket
 
 All services use Python `asyncio` — single-threaded event loop, fully non-blocking I/O.
 
-Redis pub/sub uses `get_message()` polling instead of async generators to prevent event loop conflicts on task cancellation. Monitor runs as a separate coroutine on a fixed interval. All Binance API calls use `aiohttp` with per-request connection pooling.
+Redis pub/sub uses `get_message()` polling instead of async generators to prevent event loop conflicts on task cancellation. Monitor runs as a separate coroutine on a fixed interval. All exchange API calls use `aiohttp` with per-request connection pooling.
 
 ## Failure Handling
 
-- Redis disconnection: automatic reconnect with 3-second backoff
-- Failed SL placement: position closed immediately by market order, trade recorded
-- Failed TP placement: SL cancelled, position closed, trade recorded
-- Position not confirmed after open: all orders cancelled, no trade recorded
-- Monitor errors: logged, position state preserved, retry on next interval
+| Failure | Behaviour |
+|---------|-----------|
+| Redis disconnection | Auto-reconnect with 3s backoff |
+| SL placement failed | Position closed by market order immediately |
+| TP placement failed | SL cancelled, position closed by market order |
+| Position not confirmed after open | All orders cancelled, no trade recorded |
+| Monitor error | Logged, position state preserved, retry on next interval |
